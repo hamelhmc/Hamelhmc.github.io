@@ -1,0 +1,4 @@
+# Los paquetes nativos del lockfile incluyen los binarios para GitHub Pages.
+allowBuilds:
+  esbuild: false
+  sharp: false
