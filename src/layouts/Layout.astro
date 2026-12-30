@@ -36,6 +36,7 @@ const jsonLd = JSON.stringify(schema).replace(/</g, '\\u003c');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {page === 'profile' && <meta name="google-site-verification" content="CQMfSkJ1BFf7QmiDFe_T37nlML-b2jbnIb2hwdwC5Wk" />}
     <meta name="robots" content={missing ? 'noindex' : 'max-image-preview:large'} />
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
