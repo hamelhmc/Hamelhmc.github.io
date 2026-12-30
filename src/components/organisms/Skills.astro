@@ -1,12 +1,7 @@
 ---
 import { profile } from '@/data/profile';
 
-const skills = [
-  ['Tecnologías principales', profile.stack.join(', ')],
-  ['Arquitectura frontend', 'SSR, Composition API, Pinia, componentes reutilizables, Angular y RxJS'],
-  ['Rendimiento web', 'Core Web Vitals, análisis de rendimiento y optimización de la carga'],
-  ['Pruebas y entrega', 'Jest, Vitest, Vue Testing Library, Vite, Docker y GitLab CI/CD'],
-].filter(([, value]) => value);
+const skills = profile.groups;
 ---
 <section id="habilidades" class="chapter" aria-labelledby="skills-heading">
   <h2 id="skills-heading">Habilidades</h2>

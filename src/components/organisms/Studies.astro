@@ -16,7 +16,7 @@ const groups = [
         <ul>
           {group.items.map(study => (
             <li>
-              <strong>{study.name.replace('Javascript', 'JavaScript')}</strong>
+              <strong>{study.name}</strong>
               <div>
                 {study.institution?.name}
                 {study.startDate && <Period start={study.startDate} end={study.finishDate} certificate={study.studyType === 'certification'} />}

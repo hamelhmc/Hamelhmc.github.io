@@ -1,35 +1,67 @@
 name: Deploy to GitHub Pages
 
 on:
-  # Trigger the workflow every time you push to the `main` branch
-  # Using a different branch name? Replace `main` with your branch’s name
   push:
-    branches: [ main, master ]
-  # Allows you to run this workflow manually from the Actions tab on GitHub.
+    branches: [master]
   workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
 
-# Allow this job to clone the repo and create a page deployment
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.profile.outputs.publish }}
     steps:
-      - name: Checkout your repository using git
-        uses: actions/checkout@v4
-      - name: Install, build, and upload your site
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Comprobar cambios en Manfred
+        id: profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          mac="$RUNNER_TEMP/MAC.json"
+          curl -fsSL --retry 3 --max-time 30 \
+            https://raw.githubusercontent.com/hamelhmc/manfred/main/CV/MAC.json -o "$mac"
+          # El MAC contiene datos personales. Solo se publica la huella de esta versión.
+          version=$({ echo "$GITHUB_SHA"; cat "$mac"; } | sha256sum | cut -d' ' -f1)
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            status=$(curl -sSL --retry 2 --max-time 20 -o "$RUNNER_TEMP/live" -w '%{http_code}' \
+              https://hamelhmc.github.io/manfred-version.txt)
+            [[ "$status" == 200 || "$status" == 404 ]] || { echo "GitHub Pages HTTP $status"; exit 1; }
+            if [[ "$status" == 200 && "$version" == "$(cat "$RUNNER_TEMP/live")" ]]; then
+              echo 'Manfred y el portfolio ya están actualizados.'
+              exit 0
+            fi
+          fi
+          echo "$version" > public/manfred-version.txt
+          echo "MANFRED_MAC_PATH=$mac" >> "$GITHUB_ENV"
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+
+      - name: Compilar, verificar y subir el sitio
+        if: steps.profile.outputs.publish == 'true'
         uses: withastro/action@v2
         with:
-          # path: . # The root location of your Astro project inside the repository. (optional)
-          node-version: 22 # The specific version of Node that should be used to build your site. Defaults to 20. (optional)
-          package-manager: pnpm@latest # The Node package manager that should be used to install dependencies and build your site. Automatically detected based on your lockfile. (optional)
+          node-version: 22
+          package-manager: pnpm@12.31.0
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

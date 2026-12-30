@@ -3,14 +3,31 @@ import '../styles/global.css';
 import fontURL from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
 import Header from '@/components/organisms/Header.astro';
 import Footer from '@/components/organisms/Footer.astro';
-import { description, profile } from '@/data/profile';
-import { profileSchema } from '@/data/schema';
+import { profile, project } from '@/data/profile';
+import { profileSchema, projectSchema } from '@/data/schema';
+import { getImage } from 'astro:assets';
+import photo from '../../public/assets/images/profile.jpg';
+import screenshot from '@/assets/yourplace.webp';
 
+interface Props { page?: 'profile' | 'project' | 'missing' }
+const { page = 'profile' } = Astro.props;
+const isProject = page === 'project';
+const missing = page === 'missing';
 const home = new URL('/', Astro.site);
-const title = `${profile.name} | ${profile.role} · Vue.js`;
-const socialImage = new URL('/og-image.png', home);
-const imageAlt = `${profile.name}, ${profile.role} en ${profile.city}`;
-const jsonLd = JSON.stringify(profileSchema(home)).replace(/</g, '\\u003c');
+const canonical = new URL(isProject ? project.path : '/', home);
+const title = missing ? 'Página no encontrada' : isProject
+  ? project.name + ' con React y Node.js | ' + profile.name : profile.title;
+const description = isProject
+  ? 'Cómo desarrollamos ' + project.name + ', un portal de alquileres con React y Express. Búsqueda de viviendas, favoritos y solicitudes de visita, con ejemplos del código.'
+  : profile.description;
+const socialImage = new URL(isProject ? '/og-yourplace.png' : '/og-image.png', home);
+const imageAlt = isProject ? project.alt : [profile.name, profile.role, profile.city].join(', ');
+const photos = page === 'profile' ? await Promise.all([600, 450].map(height =>
+  getImage({ src: photo, width: 800, height, format: 'webp', fit: 'cover', position: height === 450 ? 'attention' : 'centre' })
+)) : [];
+const schema = isProject ? projectSchema(home, title, description, screenshot.src)
+  : profileSchema(home, photos.map(photo => photo.src));
+const jsonLd = JSON.stringify(schema).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -19,19 +36,26 @@ const jsonLd = JSON.stringify(profileSchema(home)).replace(/</g, '\\u003c');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="robots" content={missing ? 'noindex' : 'max-image-preview:large'} />
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
-    <link rel="canonical" href={home} />
+    {!missing && <link rel="canonical" href={canonical} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={fontURL} />
     <meta name="theme-color" content="#faf9f5" />
-    <meta property="og:type" content="profile" />
+    {!missing && <>
+    <meta property="og:type" content={isProject ? 'website' : 'profile'} />
+    {!isProject && <>
+      <meta property="profile:first_name" content={profile.firstName} />
+      <meta property="profile:last_name" content={profile.surnames} />
+    </>}
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content={profile.name} />
-    <meta property="og:url" content={home} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImage} />
@@ -45,6 +69,7 @@ const jsonLd = JSON.stringify(profileSchema(home)).replace(/</g, '\\u003c');
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
     <script type="application/ld+json" is:inline set:html={jsonLd}></script>
+    </>}
     <script is:inline>
       try {
         const theme = localStorage.getItem('theme');

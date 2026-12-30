@@ -3,16 +3,16 @@ import { profile } from '@/data/profile';
 
 const levels: Record<string, string> = {
   'Native or bilingual proficiency': 'nativo',
-  'Limited working proficiency': 'básico',
+  'Limited working proficiency': 'de uso profesional limitado',
 };
 ---
 <section id="sobre-mi" class="chapter" aria-labelledby="about-heading">
   <h2 id="about-heading">Sobre mí</h2>
   <div class="bio">
-    <p>Desde 2021 trabajo en desarrollo frontend. En banca aprendí a diseñar componentes que pudieran compartir varias aplicaciones. Hoy me ocupo de cómo se comportan las páginas de producto desde que el servidor genera el HTML hasta que el usuario puede interactuar con ellas.</p>
+    {profile.about.length > 0 && <p>{profile.about[0]}</p>}
     <h3 id="filosofia"><span id="philosophy-heading">Cómo trabajo</span></h3>
-    <p>Antes de implementar una funcionalidad, reviso con el equipo qué partes de la aplicación toca y qué puede fallar. En las guardias de producción veo cómo funcionan esas decisiones con tráfico real.</p>
-    <p>También preparo herramientas internas y comparto con otros desarrolladores lo que aprendemos al programar con IA.</p>
+    {profile.about.slice(1).map(text => <p>{text}</p>)}
+    {profile.about.length < 2 && <p>{profile.current?.paragraphs[0] ?? profile.intro}</p>}
     {profile.languages.length > 0 && <p class="languages">{profile.languages.map(lang => `${lang.fullName} ${levels[lang.level] ?? lang.level}`).join(' · ')}</p>}
   </div>
 </section>

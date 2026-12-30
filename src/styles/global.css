@@ -260,3 +260,5 @@ footer .text-link { color: var(--ink) }
 @media (forced-colors: active) {
   .download, .theme-switch { border: 1px solid ButtonText }
 }
+
+.intro .specialties { margin-top: .65rem; font-size: clamp(1rem, 1.33vw, 1.16rem); text-wrap: balance }

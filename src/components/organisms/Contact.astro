@@ -1,12 +1,12 @@
 ---
-import { links } from '@/data/profile';
+import { links, profile } from '@/data/profile';
 ---
 <section id="contacto" class="chapter contact" aria-labelledby="contact-heading">
   <h2 id="contact-heading">Contacto</h2>
   <div>
-    <a class="email" href="mailto:hamiltonmercadocuellar@gmail.com">hamiltonmercadocuellar@gmail.com</a>
+    <div data-nosnippet><a class="email" href={`mailto:${profile.email}`}>{profile.email}</a></div>
     <div class="profiles">
-      {Object.entries(links).map(([label, url]) => <a class="text-link" href={url}>{label}</a>)}
+      {Object.entries(links).map(([label, url]) => <a class="text-link" rel="me" href={url}>{label}</a>)}
     </div>
   </div>
 </section>

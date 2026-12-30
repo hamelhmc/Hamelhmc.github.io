@@ -1,0 +1,18 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { project } from '@/data/profile';
+---
+<Layout page="missing">
+  <section>
+    <p>404</p>
+    <h1>Página no encontrada</h1>
+    <p>El enlace puede haber cambiado. Puedes volver al portfolio o consultar el proyecto.</p>
+    <div class="profiles">
+      <a href="/">Volver al portfolio</a>
+      <a href={project.path}>Ver {project.name}</a>
+    </div>
+  </section>
+</Layout>
+<style>
+  section { padding-block: var(--section); max-width: 52rem }
+</style>
