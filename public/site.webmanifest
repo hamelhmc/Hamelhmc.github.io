@@ -1,12 +1,11 @@
 {
-  "name": "Hamilton Mercado - Desarrollador Custom & Full Stack",
-  "short_name": "HamiltonDev",
-  "description": "Portafolio profesional de Hamilton Mercado Cuellar. Desarrollador Web, Astro, Tailwind y React.",
+  "name": "Hamilton Mercado Cuellar | Senior Frontend Engineer",
+  "short_name": "Hamilton",
+  "description": "Experiencia en desarrollo frontend, arquitectura, Vue.js, TypeScript y rendimiento web.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A0A0F",
-  "theme_color": "#14B8A6",
-  "orientation": "portrait",
+  "background_color": "#faf9f5",
+  "theme_color": "#faf9f5",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -20,5 +19,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "lang": "es-ES"
 }

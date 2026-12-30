@@ -1,78 +1,33 @@
-# Portafolio Personal - Hamilton Mercado Cuellar
+# Hamilton Mercado Cuellar · Senior Frontend Engineer
 
-Portafolio web personal construido con Astro, Tailwind CSS y TypeScript. Este proyecto presenta mi experiencia profesional, proyectos y habilidades de forma moderna y responsiva.
+[Portfolio en GitHub Pages](https://hamelhmc.github.io/) generado con Astro. La portada reúne la experiencia en eCommerce y banca, proyectos, formación y un CV descargable. Las decisiones visuales se recogen en [DESIGN.md](DESIGN.md).
 
-## Características
+## Desarrollo
 
-- 🎨 **Diseño Moderno & Responsivo**: Interfaz premium con animaciones suaves y soporte total para móviles/desktop.
-- 🌗 **Modo Claro/Oscuro**: Toggle temático con persistencia y cumplimiento de contraste **WCAG AAA**.
-- ♿ **Accesibilidad**: Navegación reactiva, textos de alto contraste y soporte para lectores de pantalla.
-- 📄 **Integración de CV**: Datos sincronizados desde JSON (modelo Manfred).
-- 🖼️ **OG Image Dinámica**: Generación automática de imágenes sociales con **Satori** y fuentes locales optimizadas.
-- 🚀 **Performance**: Puntuación perfecta en Lighthouse, scrollbar optimizado y carga diferida.
-- 🔍 **SEO Avanzado**: Sitemap automático, metadatos dinámicos y JSON-LD (Schema.org).
+Usa Node.js 22 y pnpm, como en el despliegue de GitHub Pages.
 
-## Tecnologías
-
-- **Astro 5** - Framework de próxima generación (Islands Architecture).
-- **Tailwind CSS v4** - Estilizado moderno con configuración CSS-first (@theme).
-- **React 19** - Componentes interactivos e integración de iconos.
-- **Satori** - Generación de imágenes SVG/PNG para Open Graph en el edge.
-- **TypeScript** - Lógica robusta y tipada.
-- **Developer Icons** - Logos SVG de alta calidad.
-- **Fontsource (Onest)** - Tipografía optimizada, variable y servida localmente.
-
-## Instalación
-
-```bash
-# Clonar el repositorio
-git clone https://github.com/hamelhmc/Hamelhmc.github.io.git
-
-# Instalar dependencias (usando pnpm)
-pnpm install
-
-# Iniciar servidor de desarrollo
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-## Scripts Disponibles
+Para revisar el resultado de producción, ejecuta los siguientes comandos desde la raíz del repositorio.
 
-```bash
-pnpm dev       # Iniciar servidor de desarrollo
-pnpm build     # Construir para producción
-pnpm preview   # Vista previa de la build
+```sh
+pnpm build
+pnpm preview
 ```
 
-## Estructura del Proyecto
+El comando `pnpm build` ejecuta `astro check`, genera el sitio y valida el resultado. Puedes repetir la validación con `pnpm check:site`. La comprobación de `dist/` incluye título, encabezado principal, URL canónica, perfiles enlazados en JSON-LD, imagen para redes, anclas, PDF, robots.txt y sitemap. Si cambian el dominio, el nombre o el cargo, revisa las expectativas de [check-site.mjs](scripts/check-site.mjs).
 
-```
-/
-├── public/           # Archivos estáticos (favicons, imágenes, CV PDF)
-├── src/
-│   ├── assets/       # Imágenes y recursos
-│   ├── components/   # Componentes (Atomic Design: atoms, molecules, organisms)
-│   ├── layouts/      # Layouts base
-│   ├── pages/        # Rutas y páginas
-│   ├── styles/       # Estilos globales y configuración Tailwind
-│   └── data/         # Modelos e interfaces TypeScript
-├── astro.config.mjs  # Configuración de Astro
-└── package.json      # Dependencias y scripts
-```
+## Actualizar el perfil
 
-## Despliegue
+- [Manfred](https://github.com/hamelhmc/manfred) mantiene el archivo `CV/MAC.json`. [profile.ts](src/data/profile.ts) lo lee durante la compilación. Se necesita conexión a GitHub al desarrollar y generar el sitio. El navegador recibe HTML estático.
+- El nombre, el cargo, la ubicación, la experiencia, las tecnologías principales, la formación y los idiomas proceden de ese archivo. Si faltan los datos esenciales, la compilación se interrumpe para evitar publicar un perfil vacío.
+- La presentación, el proyecto destacado y el contacto se editan en [los componentes de la página](src/components/organisms/). Revisa esos textos y los enlaces públicos al cambiar el perfil profesional.
+- Para cambiar la foto, sustituye `public/assets/images/profile.jpg` por un retrato cuadrado. Astro genera los tamaños para la página y usa la misma foto en `/og-image.png`.
+- Actualiza el PDF en `public/assets/HAMILTON_MERCADO_CUELLAR_CV.pdf` para conservar los enlaces ya compartidos. El archivo y el correo de contacto son públicos.
 
-El sitio está configurado para desplegarse automáticamente en GitHub Pages. La URL de producción es:
+## Publicación
 
-**https://hamelhmc.github.io**
-
-## Licencia
-
-MIT License - Ver archivo [LICENSE](LICENSE) para más detalles.
-
-Copyright (c) 2024 Hamilton Mercado Cuellar
-
-## Contacto
-
-- LinkedIn: [Hamilton Mercado](https://www.linkedin.com/in/hamilton-mercado-cuellar/)
-- GitHub: [@hamelhmc](https://github.com/hamelhmc)
-- Email: Disponible en el portafolio 
+[GitHub Actions](.github/workflows/deploy.yml) genera y publica el sitio al subir cambios a `master` o `main`. Si solo cambia el repositorio de Manfred, vuelve a ejecutar **Deploy to GitHub Pages** en Actions para incorporar los datos nuevos.
