@@ -102,9 +102,9 @@ export type Organization = {
 
 export type Role = {
   name: string;
-  startDate: Date;
+  startDate: string;
   challenges?: Challenge[];
-  finishDate?: Date;
+  finishDate?: string;
   competences?: MainStackTech[];
 }
 
@@ -146,9 +146,9 @@ export type Study = {
   studyType: string;
   degreeAchieved: boolean;
   name: string;
-  startDate: Date;
+  startDate: string;
   institution: Details;
-  finishDate: Date;
+  finishDate?: string;
   linkedCompetences: MainStackTech[];
 }
 

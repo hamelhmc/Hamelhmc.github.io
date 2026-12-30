@@ -1,212 +1,46 @@
 ---
-import ThemeToggle from '../molecules/ThemeToggle.astro';
 import { Image } from 'astro:assets';
-import myLogo from '../../assets/hmc.png';
+import logo from '@/assets/hmc.png';
+import ThemeToggle from '../molecules/ThemeToggle.astro';
 
-const navItems = [
-  { title: 'Experiencia', label: 'experiencia', url: '#experiencia' },
-  { title: 'Proyectos', label: 'proyectos', url: '#proyectos' },
-  { title: 'Habilidades', label: 'habilidades', url: '#habilidades' },
-  { title: 'Formación', label: 'formacion', url: '#formacion' },
-  { title: 'Sobre Mí', label: 'sobre-mi', url: '#sobre-mi' },
-  { title: 'Contacto', label: 'contacto', url: '#contacto' },
+const sections = [
+  ['experiencia', 'Experiencia'],
+  ['proyectos', 'Proyectos'],
+  ['habilidades', 'Habilidades'],
+  ['formacion', 'Formación'],
+  ['sobre-mi', 'Sobre mí'],
+  ['contacto', 'Contacto'],
 ];
 ---
-
-<header class="fixed top-0 z-50 w-full" role="banner">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <nav
-      class="mt-4 flex items-center justify-between gap-4 rounded-full px-4 py-2 backdrop-blur-xl bg-white/70 dark:bg-glass-strong border border-gray-200/50 dark:border-glass-border shadow-glass"
-      role="navigation"
-      aria-label="Navegación principal">
-      <!-- Logo -->
-      <a href="/" class="flex items-center gap-2 group" aria-label="Ir al inicio">
-        <Image
-          src={myLogo}
-          alt="Logo HMC"
-          width={36}
-          height={36}
-          loading="eager"
-          class="rounded-lg ring-1 ring-black/5 dark:ring-white/10 group-hover:ring-primary/50 transition-all"
-        />
-        <span class="hidden sm:block text-lg font-semibold text-gray-900 dark:text-primary group-hover:text-primary transition-colors">
-          Hamilton
-        </span>
-      </a>
-
-      <!-- Navigation Links - Hidden on mobile -->
-      <div class="hidden md:flex items-center gap-1">
-        {
-          navItems.map((link) => (
-            <a
-              class="relative px-4 py-2 text-sm font-medium text-gray-600 dark:text-txt-secondary hover:text-primary dark:hover:text-primary rounded-full hover:bg-primary/5 dark:hover:bg-primary/10 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50"
-              aria-label={link.label}
-              href={link.url}>
-              {link.title}
-            </a>
-          ))
-        }
-      </div>
-
-      <!-- Right side: CTA + Theme Toggle -->
-      <div class="flex items-center gap-3">
-        <a
-          href="mailto:hamiltonmercadocuellar@gmail.com"
-          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 dark:from-primary-500 dark:to-primary-600 dark:hover:from-primary-400 dark:hover:to-primary-500 rounded-full shadow-glow-teal transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50">
-          <span>Hablemos</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10"></path>
-          </svg>
-        </a>
-        <div class="w-px h-6 bg-gray-300 dark:bg-glass-border hidden sm:block" aria-hidden="true"></div>
-        <ThemeToggle />
-
-        <!-- Mobile menu button -->
-        <button
-          id="mobile-menu-btn"
-          class="md:hidden p-2 text-gray-600 dark:text-txt-secondary hover:text-primary rounded-lg hover:bg-primary/5"
-          aria-label="Abrir menú"
-          aria-expanded="false">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-      </div>
-    </nav>
-
-    <!-- Mobile Navigation Menu -->
-    <div
-      id="mobile-menu"
-      class="hidden md:hidden mt-2 p-4 rounded-2xl backdrop-blur-xl bg-white/90 dark:bg-surface/90 border border-gray-200/50 dark:border-glass-border shadow-glass">
-      <div class="flex flex-col gap-2">
-        {
-          navItems.map((link) => (
-            <a
-              class="px-4 py-3 text-base font-medium text-gray-700 dark:text-txt-secondary hover:text-primary dark:hover:text-primary rounded-xl hover:bg-primary/5 dark:hover:bg-primary/10 transition-all"
-              href={link.url}>
-              {link.title}
-            </a>
-          ))
-        }
-        <a
-          href="mailto:hamiltonmercadocuellar@gmail.com"
-          class="mt-2 flex items-center justify-center gap-2 px-4 py-3 text-base font-semibold text-deep bg-gradient-to-r from-primary-400 to-primary-500 rounded-xl shadow-glow-teal">
-          <span>Hablemos</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10"></path>
-          </svg>
-        </a>
-      </div>
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="Hamilton, inicio">
+    <Image src={logo} alt="" width={40} height={40} densities={[1, 2, 3]} loading="eager" />
+    <span>Hamilton</span>
+  </a>
+  <nav aria-label="Principal">
+    <div class="nav-links">
+      {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
     </div>
-  </div>
+    <details class="nav-compact">
+      <summary>Menú <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7h16M2 13h16"/></svg></summary>
+      <div>
+        {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </div>
+    </details>
+  </nav>
+  <ThemeToggle />
 </header>
-
 <script>
-  let cleanup: (() => void) | undefined;
-
-  document.addEventListener('astro:page-load', () => {
-    // Cleanup previous listeners if they exist (though astro:page-load usually means a fresh run on new content,
-    // strictly robust patterns help avoid edge cases or double-invocations).
-    if (cleanup) cleanup();
-
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const sections = document.querySelectorAll('section');
-    const navItems = document.querySelectorAll('header nav a[aria-label]');
-
-    // Controller to abort all listeners on cleanup
-    const controller = new AbortController();
-    const { signal } = controller;
-
-    // Mobile menu toggle
-    if (menuBtn && mobileMenu) {
-      menuBtn.addEventListener(
-        'click',
-        () => {
-          const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
-          menuBtn.setAttribute('aria-expanded', String(!isExpanded));
-          mobileMenu.classList.toggle('hidden');
-        },
-        { signal }
-      );
-
-      // Close mobile menu when clicking a link
-      mobileMenu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener(
-          'click',
-          () => {
-            mobileMenu.classList.add('hidden');
-            menuBtn.setAttribute('aria-expanded', 'false');
-          },
-          { signal }
-        );
-      });
+  const menu = document.querySelector<HTMLDetailsElement>('.nav-compact')!;
+  menu.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
     }
-
-    // --- Active Section Logic (Highest Visibility) ---
-    // Using IntersectionObserver is efficient, but we need to disconnect it.
-
-    const visibilityMap = new Map();
-
-    const setActive = (id: string) => {
-      navItems.forEach((item) => {
-        if (item.getAttribute('aria-label') === id) {
-          item.classList.remove('text-gray-600', 'dark:text-txt-secondary');
-          item.classList.add('text-primary', 'dark:text-primary', 'bg-primary/10');
-        } else {
-          item.classList.remove('text-primary', 'dark:text-primary', 'bg-primary/10');
-          item.classList.add('text-gray-600', 'dark:text-txt-secondary');
-        }
-      });
-    };
-
-    const callback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        const visibleHeight = entry.isIntersecting ? entry.intersectionRect.height : 0;
-        visibilityMap.set(entry.target.id, visibleHeight);
-      });
-
-      let maxVisibleHeight = 0;
-      let activeId = '';
-
-      visibilityMap.forEach((height, id) => {
-        if (height > maxVisibleHeight) {
-          maxVisibleHeight = height;
-          activeId = id;
-        }
-      });
-
-      if (activeId && maxVisibleHeight > 0) {
-        requestAnimationFrame(() => setActive(activeId));
-      }
-    };
-
-    const observer = new IntersectionObserver(callback, {
-      root: null,
-      rootMargin: '0px',
-      threshold: Array.from({ length: 21 }, (_, i) => i * 0.05),
-    });
-
-    sections.forEach((section) => observer.observe(section));
-
-    // Force Contact at bottom check
-    const onScroll = () => {
-      // Defensive check for document existence
-      if (!document.body) return;
-
-      const isBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 20;
-      if (isBottom) {
-        setActive('contacto');
-      }
-    };
-
-    // Use passive listener for better scroll performance
-    window.addEventListener('scroll', onScroll, { passive: true, signal });
-
-    // Define cleanup function for this execution context
-    cleanup = () => {
-      controller.abort(); // Removes event listeners attached with signal
-      observer.disconnect(); //Stops observer
-    };
+  });
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && (!menu.contains(event.target) || event.target.closest('a'))) {
+      menu.open = false;
+    }
   });
 </script>

@@ -1,0 +1,14 @@
+---
+interface Props {
+  start: string;
+  end?: string;
+  certificate?: boolean;
+}
+const { start, end, certificate } = Astro.props;
+const formatter = new Intl.DateTimeFormat('es-ES', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const label = (date: string) => formatter.format(new Date(date));
+---
+<span class="period">
+  <time datetime={start}>{label(start)}</time>
+  {!certificate && <> a {end ? <time datetime={end}>{label(end)}</time> : 'hoy'}</>}
+</span>

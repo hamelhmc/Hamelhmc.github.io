@@ -9,7 +9,6 @@ import faviconGenerator from './src/integrations/favicon-generator';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://hamelhmc.github.io',
-  base: '',
 
   integrations: [
     faviconGenerator(),
@@ -24,12 +23,7 @@ export default defineConfig({
       ],
       sitemap: true,
     }),
-    sitemap({
-      changefreq: 'weekly',
-      priority: 0.9,
-      lastmod: new Date(),
-      entryLimit: 10000,
-    }),
+    sitemap(),
   ],
 
   image: {
