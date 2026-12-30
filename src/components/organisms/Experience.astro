@@ -2,10 +2,7 @@
 import { profile } from '@/data/profile';
 import ExperienceItem from '../molecules/ExperienceItem.astro';
 
-const jobs = profile.jobs.flatMap(job => job.roles.map(role => ({
-  company: job.organization.name,
-  role,
-}))).sort((a, b) => b.role.startDate.localeCompare(a.role.startDate));
+const { jobs } = profile;
 const recent = jobs.slice(0, 3);
 const earlier = jobs.slice(3);
 ---

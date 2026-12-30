@@ -1,26 +1,16 @@
 ---
-import type { Role } from '@/data/model/manfred.interface';
+import type { profile } from '@/data/profile';
 import Period from './Period.astro';
 
-interface Props {
-  company: string;
-  role: Role;
-}
-
-const { company, role } = Astro.props;
-const title = role.name.split(/\s+\(|\s+\|/)[0];
-const paragraphs = (role.challenges ?? []).flatMap(item =>
-  item.description.split(/\n+/).map(line => line.replace(/^- /, '').trim())
-).filter(Boolean);
-// Manfred puede incluir la lista de tecnologías al final de la descripción.
-const stack = paragraphs.at(-1)?.includes(' · ') ? paragraphs.pop() : null;
+type Props = (typeof profile.jobs)[number];
+const { company, start, end, title, paragraphs, tools } = Astro.props;
 ---
 <article class="job">
   <div class="job-heading">
-    <h3>{company === 'Bahia Software' ? 'Bahía Software' : company}</h3>
-    <Period start={role.startDate} end={role.finishDate} />
+    <h3>{company}</h3>
+    <Period start={start} end={end} />
   </div>
-  <p class="position">{title}{company === 'Indra' && ' · FP Dual'}</p>
+  <p class="position">{title}</p>
   {paragraphs.map(text => <p>{text}</p>)}
-  {stack && <p class="stack">{stack}</p>}
+  {tools.length > 0 && <p class="stack">{tools.join(' · ')}</p>}
 </article>

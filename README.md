@@ -1,33 +1,38 @@
 # Hamilton Mercado Cuellar · Senior Frontend Engineer
 
-[Portfolio en GitHub Pages](https://hamelhmc.github.io/) generado con Astro. La portada reúne la experiencia en eCommerce y banca, proyectos, formación y un CV descargable. Las decisiones visuales se recogen en [DESIGN.md](DESIGN.md).
+[Portfolio en GitHub Pages](https://hamelhmc.github.io/) generado con Astro. La portada reúne la experiencia profesional, las habilidades, la formación y el CV. [YourPlace](https://hamelhmc.github.io/proyectos/yourplace/) explica la implementación de la búsqueda, los favoritos y las visitas con enlaces al código. [DESIGN.md](DESIGN.md) recoge las decisiones visuales.
 
 ## Desarrollo
 
-Usa Node.js 22 y pnpm, como en el despliegue de GitHub Pages.
+Usa Node.js 22.24 y pnpm 12.31.0. El desarrollo local necesita acceso a GitHub para consultar el perfil. También puedes definir `MANFRED_MAC_PATH` con la ruta absoluta de una copia local del MAC fuera del repositorio.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Para revisar el resultado de producción, ejecuta los siguientes comandos desde la raíz del repositorio.
+Antes de publicar, genera y revisa el sitio estático.
 
 ```sh
 pnpm build
 pnpm preview
 ```
 
-El comando `pnpm build` ejecuta `astro check`, genera el sitio y valida el resultado. Puedes repetir la validación con `pnpm check:site`. La comprobación de `dist/` incluye título, encabezado principal, URL canónica, perfiles enlazados en JSON-LD, imagen para redes, anclas, PDF, robots.txt y sitemap. Si cambian el dominio, el nombre o el cargo, revisa las expectativas de [check-site.mjs](scripts/check-site.mjs).
+La compilación ejecuta las [pruebas del importador](scripts/manfred.test.mjs), el análisis de Astro y las [comprobaciones del sitio generado](scripts/check-site.mjs). Puedes repetir las pruebas por separado con `pnpm test` y `pnpm check:site`. El segundo comando necesita una compilación en `dist/`.
 
 ## Actualizar el perfil
 
-- [Manfred](https://github.com/hamelhmc/manfred) mantiene el archivo `CV/MAC.json`. [profile.ts](src/data/profile.ts) lo lee durante la compilación. Se necesita conexión a GitHub al desarrollar y generar el sitio. El navegador recibe HTML estático.
-- El nombre, el cargo, la ubicación, la experiencia, las tecnologías principales, la formación y los idiomas proceden de ese archivo. Si faltan los datos esenciales, la compilación se interrumpe para evitar publicar un perfil vacío.
-- La presentación, el proyecto destacado y el contacto se editan en [los componentes de la página](src/components/organisms/). Revisa esos textos y los enlaces públicos al cambiar el perfil profesional.
-- Para cambiar la foto, sustituye `public/assets/images/profile.jpg` por un retrato cuadrado. Astro genera los tamaños para la página y usa la misma foto en `/og-image.png`.
-- Actualiza el PDF en `public/assets/HAMILTON_MERCADO_CUELLAR_CV.pdf` para conservar los enlaces ya compartidos. El archivo y el correo de contacto son públicos.
+[Manfred](https://github.com/hamelhmc/manfred) mantiene `CV/MAC.json`. [profile.ts](src/data/profile.ts) lo lee al compilar. El navegador recibe HTML estático y puede mostrar el contenido aunque Manfred esté caído.
 
-## Publicación
+- [manfred.ts](src/data/manfred.ts) selecciona el nombre, el titular, los párrafos de presentación, la ciudad y la región, los puestos, los estudios, los idiomas, las competencias y los enlaces profesionales. El titular de Manfred separa cargo, tecnologías, especialidades y sector mediante barras verticales.
+- El proyecto público YourPlace aporta su nombre, fechas, tecnologías y enlace al vídeo. La explicación técnica, la captura y los enlaces al código se mantienen en el portfolio. Al actualizar la implementación, revisa [la página del proyecto](src/pages/proyectos/yourplace.astro).
+- Mantén los campos profesionales de Manfred libres de información confidencial. El importador omite preferencias y teléfono. Si detecta ciertos datos sensibles en el texto, falta información esencial o cambia la identidad, se detiene la compilación. Los filtros automáticos no pueden reconocer todos los nombres propios ni los datos internos.
+- El correo de contacto queda limitado a la dirección aprobada en el código. Para cambiarlo, actualiza también la prueba en `scripts/check-site.mjs`. La foto cuadrada y el CV se sustituyen en `public/assets/images/profile.jpg` y `public/assets/HAMILTON_MERCADO_CUELLAR_CV.pdf`. Ambos recursos son públicos.
 
-[GitHub Actions](.github/workflows/deploy.yml) genera y publica el sitio al subir cambios a `master` o `main`. Si solo cambia el repositorio de Manfred, vuelve a ejecutar **Deploy to GitHub Pages** en Actions para incorporar los datos nuevos.
+## Publicación y seguimiento
+
+[GitHub Actions](.github/workflows/deploy.yml) publica los cambios de `master`. A diario, a las 05:17 UTC, compara la versión del código y del MAC con la huella de la última publicación. Si coinciden, omite la compilación. Para adelantar una actualización, ejecuta **Deploy to GitHub Pages** sobre `master` desde Actions. Si falla la descarga del perfil o una prueba, se conserva la publicación anterior.
+
+La portada y el proyecto incluyen títulos, descripciones, URL canónicas, imágenes sociales y [datos estructurados](src/data/schema.ts) propios. La página de error queda fuera del [sitemap](https://hamelhmc.github.io/sitemap-index.xml). El PDF sigue accesible por enlace directo y `robots.txt` pide a los rastreadores que eviten descargarlo.
+
+Para comprobar el alcance, revisa la indexación de ambas URL y envía el sitemap en [Google Search Console](https://search.google.com/search-console/) y [Bing Webmaster Tools](https://www.bing.com/webmasters/). Compara las impresiones, las consultas y los clics en España por página y por dispositivo durante períodos equivalentes.

@@ -20,7 +20,8 @@ import LinkedIn from '../icons/LinkedIn.astro';
     </figcaption>
   </figure>
   <div class="intro">
-    <p>En knowmad mood soy referente técnico de frontend para un eCommerce de alto tráfico. Trabajo con <strong>Vue.js 3</strong>, <strong>TypeScript</strong> y renderizado en servidor (SSR) con <strong>Node.js</strong>.</p>
+    <p>{profile.intro}</p>
+    {profile.headline.length > 0 && <p class="specialties"><strong>{profile.headline.join(" · ")}</strong></p>}
     <div class="actions">
       <a class="download" href={cv} download="CV_Hamilton_Mercado_Cuellar_Frontend.pdf" aria-label="Descargar CV en PDF">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
@@ -28,8 +29,8 @@ import LinkedIn from '../icons/LinkedIn.astro';
         </svg>
         Descargar CV
       </a>
-      <a href={links.LinkedIn}><LinkedIn aria-hidden="true" />LinkedIn</a>
-      <a href={links.GitHub}><GitHub aria-hidden="true" />GitHub</a>
+      {links.LinkedIn && <a rel="me" href={links.LinkedIn}><LinkedIn aria-hidden="true" />LinkedIn</a>}
+      {links.GitHub && <a rel="me" href={links.GitHub}><GitHub aria-hidden="true" />GitHub</a>}
     </div>
   </div>
 </section>

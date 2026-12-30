@@ -1,8 +1,10 @@
 ---
 import { Image } from 'astro:assets';
+import { profile } from '@/data/profile';
 import logo from '@/assets/hmc.png';
 import ThemeToggle from '../molecules/ThemeToggle.astro';
 
+const prefix = Astro.url.pathname === '/' ? '' : '/';
 const sections = [
   ['experiencia', 'Experiencia'],
   ['proyectos', 'Proyectos'],
@@ -13,18 +15,18 @@ const sections = [
 ];
 ---
 <header class="site-header">
-  <a class="brand" href="#inicio" aria-label="Hamilton, inicio">
+  <a class="brand" href={prefix || '#inicio'} aria-label={profile.firstName + ", inicio"}>
     <Image src={logo} alt="" width={40} height={40} densities={[1, 2, 3]} loading="eager" />
-    <span>Hamilton</span>
+    <span>{profile.firstName}</span>
   </a>
   <nav aria-label="Principal">
     <div class="nav-links">
-      {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      {sections.map(([id, label]) => <a href={prefix + "#" + id}>{label}</a>)}
     </div>
     <details class="nav-compact">
       <summary>Menú <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7h16M2 13h16"/></svg></summary>
       <div>
-        {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+        {sections.map(([id, label]) => <a href={prefix + "#" + id}>{label}</a>)}
       </div>
     </details>
   </nav>

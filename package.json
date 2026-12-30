@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro check && astro build && node scripts/check-site.mjs",
+    "test": "node --experimental-strip-types --test scripts/manfred.test.mjs",
+    "build": "pnpm test && astro check && astro build && node scripts/check-site.mjs",
     "check:site": "node scripts/check-site.mjs",
     "preview": "astro preview",
     "astro": "astro"
