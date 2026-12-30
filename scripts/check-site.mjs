@@ -102,6 +102,12 @@ for (const [url, html] of pages) {
   assert.ok(headings[0][1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').includes(subject));
   assert.deepEqual(tags(html, 'link').filter(l => l.rel === 'canonical').map(l => l.href), [url]);
   const metas = tags(html, 'meta');
+  if (url === home) {
+    const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '';
+    const verification = tags(head, 'meta').filter(m => m.name === 'google-site-verification');
+    assert.equal(verification.length, 1, 'Revisa la etiqueta de Google Search Console en la portada');
+    assert.ok(verification[0].content?.trim(), 'Falta el identificador de verificación de Google');
+  }
   function meta(key) {
     const values = metas.filter(m => (m.property ?? m.name) === key);
     assert.ok(values.length === 1 && values[0].content?.trim(), `Revisa ${key} en ${url}`);
